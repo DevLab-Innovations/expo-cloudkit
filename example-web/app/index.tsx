@@ -13,7 +13,7 @@ import {
   useAccountStatus,
   useContainerId,
   isCloudKitAvailable,
-} from '@devlab-innovations/expo-cloudkit';
+} from 'expo-cloudkit';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import {

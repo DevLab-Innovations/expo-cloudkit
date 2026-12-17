@@ -1,5 +1,5 @@
 // expo-cloudkit testing utilities
-// Import in test files only: import { createMockCloudKit } from '@devlab-innovations/expo-cloudkit/src/testing'
+// Import in test files only: import { createMockCloudKit } from 'expo-cloudkit/src/testing'
 // Never import this in production code.
 
 import type {
@@ -68,9 +68,9 @@ export interface MockCloudKitStore {
  *
  * @example
  * ```typescript
- * import { createMockCloudKit } from '@devlab-innovations/expo-cloudkit/src/testing';
+ * import { createMockCloudKit } from 'expo-cloudkit/src/testing';
  *
- * jest.mock('@devlab-innovations/expo-cloudkit', () => createMockCloudKit());
+ * jest.mock('expo-cloudkit', () => createMockCloudKit());
  *
  * test('saves a note', async () => {
  *   const mock = createMockCloudKit();
@@ -174,7 +174,7 @@ export interface MockCloudKit extends MockCloudKitStore {
  *
  * **Import path for tests only:**
  * ```typescript
- * import { createMockCloudKit } from '@devlab-innovations/expo-cloudkit/src/testing';
+ * import { createMockCloudKit } from 'expo-cloudkit/src/testing';
  * ```
  *
  * Never import this in production application code.

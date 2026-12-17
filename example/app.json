@@ -10,7 +10,7 @@
     },
     "plugins": [
       [
-        "@devlab-innovations/expo-cloudkit",
+        "expo-cloudkit",
         {
           "containerIds": ["iCloud.com.example.expocloudkitexample"]
         }

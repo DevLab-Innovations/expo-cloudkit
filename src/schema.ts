@@ -77,7 +77,7 @@ interface ZodLike<T> {
  * @example
  * ```typescript
  * import { z } from 'zod'
- * import { createCloudKitSchema } from '@devlab-innovations/expo-cloudkit'
+ * import { createCloudKitSchema } from 'expo-cloudkit'
  *
  * const NoteSchema = createCloudKitSchema(z.object({
  *   title: z.string(),

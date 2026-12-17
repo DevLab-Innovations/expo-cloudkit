@@ -8,7 +8,7 @@
   },
   "dependencies": {
     "expo": "~53.0.0",
-    "@devlab-innovations/expo-cloudkit": "file:..",
+    "expo-cloudkit": "file:..",
     "expo-modules-core": "~2.5.0",
     "react": "19.0.0",
     "react-native": "0.79.6"

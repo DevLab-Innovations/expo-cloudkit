@@ -10,7 +10,7 @@
  * Obtain it from: CloudKit Dashboard → API Access → Tokens
  */
 
-import { CloudKitProvider } from '@devlab-innovations/expo-cloudkit';
+import { CloudKitProvider } from 'expo-cloudkit';
 import { Stack } from 'expo-router';
 
 const CONTAINER_ID = 'iCloud.com.example.cloudkit-demo';

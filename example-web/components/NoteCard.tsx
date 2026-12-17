@@ -7,7 +7,7 @@
  *   - Platform-adaptive delete UI (button on web, swipe on native would be added separately)
  */
 
-import type { CloudKitRecord } from '@devlab-innovations/expo-cloudkit';
+import type { CloudKitRecord } from 'expo-cloudkit';
 import React from 'react';
 import {
   ActivityIndicator,

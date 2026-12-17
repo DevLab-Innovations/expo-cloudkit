@@ -96,7 +96,7 @@ import {
   // Phase G — Performance & DX
   fetchUserRecordID,
   resolveSyncConflict,
-} from '@devlab-innovations/expo-cloudkit';
+} from 'expo-cloudkit';
 
 // ---------------------------------------------------------------------------
 // Configuration — replace with your actual container ID

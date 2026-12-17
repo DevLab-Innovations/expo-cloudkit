@@ -9,7 +9,7 @@
  *   - loading / error states
  */
 
-import { useCloudKitRecord } from '@devlab-innovations/expo-cloudkit';
+import { useCloudKitRecord } from 'expo-cloudkit';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import React from 'react';
 import {

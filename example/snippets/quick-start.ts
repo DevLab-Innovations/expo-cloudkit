@@ -1,7 +1,7 @@
 /**
  * expo-cloudkit — Quick Start
  *
- * Install:     npx expo install @devlab-innovations/expo-cloudkit
+ * Install:     npx expo install expo-cloudkit
  * Configure:   add to app.json (see README §Configuration)
  * Rebuild:     npx expo prebuild --clean && npx expo run:ios
  */
@@ -15,7 +15,7 @@ import {
   queryRecords,
   CloudKitError,
   CloudKitErrorCode,
-} from '@devlab-innovations/expo-cloudkit';
+} from 'expo-cloudkit';
 
 async function main() {
   // 1. Initialize once at app startup — before any CloudKit call

@@ -1712,7 +1712,7 @@ export function addOfflineQueueListener(
 
 // ---------------------------------------------------------------------------
 // Web-only stubs (native/iOS side)
-// These functions exist so callers can import them from '@devlab-innovations/expo-cloudkit'
+// These functions exist so callers can import them from 'expo-cloudkit'
 // without platform guards. On iOS, configureWeb is a no-op; authenticateWeb
 // immediately returns the current account status; signOutWeb is a no-op;
 // isWebAuthenticated checks whether the account is available.

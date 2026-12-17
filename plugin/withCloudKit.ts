@@ -12,7 +12,7 @@
  * ```json
  * {
  *   "plugins": [
- *     ["@devlab-innovations/expo-cloudkit", { "containerIds": ["iCloud.com.example.myapp"] }]
+ *     ["expo-cloudkit", { "containerIds": ["iCloud.com.example.myapp"] }]
  *   ]
  * }
  * ```
@@ -108,7 +108,7 @@ const withCloudKitPlugin: ConfigPlugin<WithCloudKitOptions> = (config, options) 
   if (!containerIds || containerIds.length === 0) {
     throw new Error(
       '[expo-cloudkit] The config plugin requires at least one container ID. ' +
-        'Add ["@devlab-innovations/expo-cloudkit", { "containerIds": ["iCloud.com.example.myapp"] }] to your plugins.'
+        'Add ["expo-cloudkit", { "containerIds": ["iCloud.com.example.myapp"] }] to your plugins.'
     );
   }
 
@@ -202,7 +202,7 @@ const withCloudKitPlugin: ConfigPlugin<WithCloudKitOptions> = (config, options) 
 // plugin appears multiple times in a config chain.
 export const withCloudKit = createRunOncePlugin(
   withCloudKitPlugin,
-  '@devlab-innovations/expo-cloudkit',
+  'expo-cloudkit',
   '0.1.0'
 );
 
