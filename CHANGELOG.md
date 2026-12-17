@@ -11,6 +11,14 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.20.9] — 2026-12-17
+
+### Changed
+
+- **CI**: npm releases use trusted publishing (GitHub OIDC) instead of an `NPM_TOKEN` secret. The publish job runs on Node 24 (npm 11). No library changes.
+
+---
+
 ## [0.20.8] — 2026-04-04
 
 ### Fixed
