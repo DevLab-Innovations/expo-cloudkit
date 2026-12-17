@@ -1,7 +1,7 @@
 # expo-cloudkit
 
-[![npm version](https://img.shields.io/npm/v/expo-cloudkit)](https://www.npmjs.com/package/expo-cloudkit)
-[![CI](https://github.com/atlas-ledger/expo-cloudkit/actions/workflows/ci.yml/badge.svg)](https://github.com/atlas-ledger/expo-cloudkit/actions)
+[![npm version](https://img.shields.io/npm/v/@devlab-innovations/expo-cloudkit)](https://www.npmjs.com/package/@devlab-innovations/expo-cloudkit)
+[![CI](https://github.com/DevLab-Innovations/expo-cloudkit/actions/workflows/ci.yml/badge.svg)](https://github.com/DevLab-Innovations/expo-cloudkit/actions)
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 CloudKit for Expo — save and sync records with iCloud, no Swift required.
@@ -9,6 +9,8 @@ CloudKit for Expo — save and sync records with iCloud, no Swift required.
 expo-cloudkit is a TypeScript-first Expo native module wrapping Apple's CloudKit framework. Record CRUD, custom zones, delta sync, push subscriptions, sharing, offline queuing, React hooks, and web support via CloudKit JS — all behind a consistent `async/await` API.
 
 **iOS-first.** Android returns `CloudKitNotSupportedError` on every call. Web is partially supported via `tsl-apple-cloudkit` (20 of 44 operations).
+
+> Published on npm as `@devlab-innovations/expo-cloudkit` from v0.21.0. Versions up to 0.20.8 were published as the unscoped `expo-cloudkit`, which is deprecated.
 
 ---
 
@@ -47,7 +49,7 @@ expo-cloudkit is a TypeScript-first Expo native module wrapping Apple's CloudKit
 ## Quick Start
 
 ```typescript
-import { configure, getAccountStatus, saveRecords, fetchRecord } from 'expo-cloudkit';
+import { configure, getAccountStatus, saveRecords, fetchRecord } from '@devlab-innovations/expo-cloudkit';
 
 // Call once at app startup, before any CloudKit operation
 configure('iCloud.com.yourcompany.yourapp');
@@ -74,7 +76,7 @@ See the [full quick-start snippet](example/snippets/quick-start.ts) for zones, q
 ## Installation
 
 ```bash
-npx expo install expo-cloudkit
+npx expo install @devlab-innovations/expo-cloudkit
 ```
 
 **Peer dependencies:**
@@ -117,7 +119,7 @@ Add the config plugin to `app.json` or `app.config.js`:
   "expo": {
     "plugins": [
       [
-        "expo-cloudkit",
+        "@devlab-innovations/expo-cloudkit",
         {
           "containerIds": ["iCloud.com.yourcompany.yourapp"],
           "iCloudContainerEnvironment": "Production"
@@ -198,7 +200,7 @@ Initialize the module. **Call once at startup before any other operation.**
 | `containerId` | `string` | CloudKit container identifier, e.g. `"iCloud.com.yourapp"` |
 
 ```typescript
-import { configure } from 'expo-cloudkit';
+import { configure } from '@devlab-innovations/expo-cloudkit';
 
 configure('iCloud.com.yourcompany.yourapp');
 ```
@@ -1235,7 +1237,7 @@ const { subscriptionId, error } = useCloudKitSubscription('Note', { zoneName: 'N
 All hooks work without a provider. When present, they gain automatic database defaults and cache-driven invalidation.
 
 ```tsx
-import { CloudKitProvider, useAccountStatus } from 'expo-cloudkit';
+import { CloudKitProvider, useAccountStatus } from '@devlab-innovations/expo-cloudkit';
 
 export default function App() {
   return (
@@ -1342,7 +1344,7 @@ See the [full schema validation snippet](example/snippets/schema-validation.ts) 
 
 ```typescript
 import { z } from 'zod';
-import { createCloudKitSchema, fetchRecord, CloudKitErrorCode } from 'expo-cloudkit';
+import { createCloudKitSchema, fetchRecord, CloudKitErrorCode } from '@devlab-innovations/expo-cloudkit';
 
 const NoteSchema = z.object({
   recordType: z.literal('Note'),
@@ -1380,7 +1382,7 @@ await secondaryClient.destroy();
 All fetch and write operations accept an optional `operationConfig` parameter.
 
 ```typescript
-import type { OperationConfig } from 'expo-cloudkit';
+import type { OperationConfig } from '@devlab-innovations/expo-cloudkit';
 ```
 
 | Option | Type | Default | Description |
@@ -1402,7 +1404,7 @@ const results = await saveRecords(largeArray, 'private', { qos: 'background', co
 **Rate-limit auto-retry:** all operations silently retry up to 3 times on `CKError.requestRateLimited`, `serviceUnavailable`, or `zoneBusy`. Subscribe to `addRateLimitedListener` to observe retries.
 
 ```typescript
-import { addRateLimitedListener } from 'expo-cloudkit';
+import { addRateLimitedListener } from '@devlab-innovations/expo-cloudkit';
 
 const sub = addRateLimitedListener((event) => {
   console.log(`${event.operationName} rate-limited, retry ${event.retryCount} after ${event.retryAfter}s`);
@@ -1521,7 +1523,7 @@ import {
   CloudKitNotSupportedError,
   CloudKitUnavailableError,
   isNativeModuleAvailable,
-} from 'expo-cloudkit';
+} from '@devlab-innovations/expo-cloudkit';
 
 // Check availability before calling (Expo Go, missing dev client)
 if (!isNativeModuleAvailable()) {

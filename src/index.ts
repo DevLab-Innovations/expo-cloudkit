@@ -1,7 +1,7 @@
 /**
  * expo-cloudkit — Public API
  *
- * Import from 'expo-cloudkit' to access all CloudKit operations.
+ * Import from '@devlab-innovations/expo-cloudkit' to access all CloudKit operations.
  *
  * @example
  * ```typescript
@@ -11,7 +11,7 @@
  *   createZone,
  *   saveRecords,
  *   queryRecords,
- * } from 'expo-cloudkit';
+ * } from '@devlab-innovations/expo-cloudkit';
  *
  * configure('iCloud.com.example.myapp');
  * const status = await getAccountStatus();
@@ -167,7 +167,7 @@ export type { CloudKitParser } from './schema';
 
 // Phase N.1 — Schema migrations
 // Testing utilities (createMockCloudKit) are intentionally NOT exported here.
-// Import them directly from 'expo-cloudkit/src/testing' in test environments only.
+// Import them directly from '@devlab-innovations/expo-cloudkit/src/testing' in test environments only.
 export { createCloudKitMigration } from './migration';
 export type {
   CloudKitMigration,

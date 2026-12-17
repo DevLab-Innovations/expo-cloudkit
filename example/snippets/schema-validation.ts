@@ -14,8 +14,8 @@ import {
   fetchRecord,
   CloudKitError,
   CloudKitErrorCode,
-} from 'expo-cloudkit';
-import type { CloudKitRecord } from 'expo-cloudkit';
+} from '@devlab-innovations/expo-cloudkit';
+import type { CloudKitRecord } from '@devlab-innovations/expo-cloudkit';
 
 // ---------------------------------------------------------------------------
 // 1. Define your Zod schema for a record type

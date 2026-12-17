@@ -7,7 +7,7 @@
  * Custom Tab on devices that have Chrome; the default browser otherwise).
  *
  * Usage:
- *   import { authenticateAndroid, handleAuthRedirect } from 'expo-cloudkit';
+ *   import { authenticateAndroid, handleAuthRedirect } from '@devlab-innovations/expo-cloudkit';
  *
  * Typical flow:
  *   1. Call `authenticateAndroid(containerId)` on mount.
@@ -48,7 +48,7 @@ import type { WebConfigOptions } from '../types';
  *
  * @example
  * ```typescript
- * import { authenticateAndroid } from 'expo-cloudkit';
+ * import { authenticateAndroid } from '@devlab-innovations/expo-cloudkit';
  *
  * // In your sign-in screen:
  * await authenticateAndroid('iCloud.com.example.myapp', {
@@ -104,7 +104,7 @@ export async function authenticateAndroid(
  * @example
  * ```typescript
  * import { Linking } from 'react-native';
- * import { handleAuthRedirect } from 'expo-cloudkit';
+ * import { handleAuthRedirect } from '@devlab-innovations/expo-cloudkit';
  *
  * Linking.addEventListener('url', ({ url }) => {
  *   if (handleAuthRedirect(url)) {

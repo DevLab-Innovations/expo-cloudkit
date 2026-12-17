@@ -9,7 +9,7 @@
  *   - error.message for user-facing display
  */
 
-import type { CloudKitError } from 'expo-cloudkit';
+import type { CloudKitError } from '@devlab-innovations/expo-cloudkit';
 import React from 'react';
 import { Platform, StyleSheet, Text, View } from 'react-native';
 

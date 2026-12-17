@@ -13,7 +13,7 @@
 import {
   useCloudKitQuery,
   useCloudKitSubscription,
-} from 'expo-cloudkit';
+} from '@devlab-innovations/expo-cloudkit';
 import { useRouter } from 'expo-router';
 import React from 'react';
 import {

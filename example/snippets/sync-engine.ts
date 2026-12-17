@@ -16,8 +16,8 @@ import {
   resolveSyncConflict,
   getSyncState,
   isSyncEngineAvailable,
-} from 'expo-cloudkit';
-import type { CloudKitRecord, RecordIdentifier, SyncEngineEvent } from 'expo-cloudkit';
+} from '@devlab-innovations/expo-cloudkit';
+import type { CloudKitRecord, RecordIdentifier, SyncEngineEvent } from '@devlab-innovations/expo-cloudkit';
 
 // ---------------------------------------------------------------------------
 // Local state (replace with your own store)

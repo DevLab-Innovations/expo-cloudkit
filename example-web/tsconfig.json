@@ -3,7 +3,7 @@
   "compilerOptions": {
     "strict": true,
     "paths": {
-      "expo-cloudkit": [
+      "@devlab-innovations/expo-cloudkit": [
         "../src/index.ts"
       ]
     }

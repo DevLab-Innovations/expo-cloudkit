@@ -25,7 +25,7 @@
  * // app.config.ts
  * export default {
  *   plugins: [
- *     ['expo-cloudkit', {
+ *     ['@devlab-innovations/expo-cloudkit', {
  *       iCloudContainerEnvironment: 'Development',
  *       intents: [
  *         {
@@ -46,7 +46,7 @@
  *
  * @example Generating Swift code programmatically in a build script:
  * ```typescript
- * import { generateAppIntentSwift } from 'expo-cloudkit';
+ * import { generateAppIntentSwift } from '@devlab-innovations/expo-cloudkit';
  *
  * const swift = generateAppIntentSwift({
  *   id: 'com.myapp.DeleteNote',

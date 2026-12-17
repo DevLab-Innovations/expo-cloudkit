@@ -9,7 +9,7 @@
  * @example
  * ```tsx
  * // In your root layout (App.tsx or _layout.tsx):
- * import { CloudKitDevTools } from 'expo-cloudkit';
+ * import { CloudKitDevTools } from '@devlab-innovations/expo-cloudkit';
  *
  * export default function App() {
  *   return (

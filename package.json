@@ -1,6 +1,6 @@
 {
-  "name": "expo-cloudkit",
-  "version": "0.20.8",
+  "name": "@devlab-innovations/expo-cloudkit",
+  "version": "0.21.0",
   "description": "Expo native module for CloudKit \u2014 records, zones, sharing, and sync",
   "main": "build/index.js",
   "types": "build/index.d.ts",

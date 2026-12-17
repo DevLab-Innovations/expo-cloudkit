@@ -16,11 +16,11 @@ import {
   useAccountStatus,
   isCloudKitAvailable,
   authenticateWeb,
-} from 'expo-cloudkit';
+} from '@devlab-innovations/expo-cloudkit';
 import React from 'react';
 import { ActivityIndicator, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 
-import type { AccountStatus } from 'expo-cloudkit';
+import type { AccountStatus } from '@devlab-innovations/expo-cloudkit';
 
 function statusColor(status: AccountStatus | 'loading'): string {
   switch (status) {

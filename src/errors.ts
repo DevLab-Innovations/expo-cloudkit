@@ -335,7 +335,7 @@ export class CloudKitValidationError extends CloudKitError {
  *
  * @example
  * ```typescript
- * import { isNativeModuleAvailable, CloudKitUnavailableError } from 'expo-cloudkit';
+ * import { isNativeModuleAvailable, CloudKitUnavailableError } from '@devlab-innovations/expo-cloudkit';
  *
  * if (!isNativeModuleAvailable()) {
  *   return <Text>CloudKit requires a development client.</Text>;

@@ -11,6 +11,15 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [0.21.0] — 2026-12-17
+
+### Changed
+
+- **Package renamed** to `@devlab-innovations/expo-cloudkit`, published under the DevLab Innovations npm organization. Update imports, the dependency in `package.json`, and the config plugin name in `app.json` (`"plugins": [["@devlab-innovations/expo-cloudkit", { ... }]]`). The unscoped `expo-cloudkit` package is deprecated and gets no further releases. No API changes.
+- **CI**: npm releases use trusted publishing (GitHub OIDC) instead of an `NPM_TOKEN` secret; the publish job runs on Node 24 (npm 11).
+
+---
+
 ## [0.20.8] — 2026-04-04
 
 ### Fixed

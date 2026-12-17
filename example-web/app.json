@@ -7,7 +7,7 @@
     "scheme": "cloudkit-example",
     "plugins": [
       [
-        "expo-cloudkit",
+        "@devlab-innovations/expo-cloudkit",
         {
           "iCloudContainerEnvironment": "Development",
           "containerIds": ["iCloud.com.example.cloudkit-demo"]
