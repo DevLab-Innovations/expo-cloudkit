@@ -4,6 +4,19 @@ on:
   push:
     tags:
       - 'v*.*.*'
+  # Manual run: publish an existing tag, optionally without the iOS tests
+  # (for when GitHub has no macOS runner free).
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release tag to publish, e.g. v0.20.9'
+        required: true
+        type: string
+      skip_ios_tests:
+        description: 'Skip the Swift XCTest job (only for code that already passed it)'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -14,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-node@v5
         with:
@@ -38,9 +53,12 @@ jobs:
   swift-tests:
     name: Swift XCTest (iOS Simulator)
     runs-on: macos-15
+    if: ${{ !inputs.skip_ios_tests }}
     continue-on-error: false
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       - uses: actions/setup-node@v5
         with:
@@ -199,12 +217,16 @@ jobs:
   publish:
     name: Publish to npm
     needs: [validate, swift-tests]
+    # Run when validate passed and the iOS job passed or was skipped on purpose.
+    if: ${{ !cancelled() && needs.validate.result == 'success' && (needs.swift-tests.result == 'success' || (inputs.skip_ios_tests && needs.swift-tests.result == 'skipped')) }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.tag || github.ref }}
 
       # npm trusted publishing (OIDC) needs Node >= 22.14 and npm >= 11.5.1.
       # Node 24 ships npm 11, so no NPM_TOKEN secret is required.
@@ -222,7 +244,8 @@ jobs:
 
       - name: Verify tag matches package.json version
         run: |
-          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          TAG_NAME="${{ inputs.tag || github.ref_name }}"
+          TAG_VERSION="${TAG_NAME#v}"
           PKG_VERSION=$(node -p "require('./package.json').version")
           if [ "$TAG_VERSION" != "$PKG_VERSION" ]; then
             echo "ERROR: Tag version ($TAG_VERSION) does not match package.json version ($PKG_VERSION)"
